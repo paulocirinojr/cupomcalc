@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Calculadora inteligente de cupons de desconto.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>CupomCalc</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">%</span><div><strong>CupomCalc</strong><small>Seu desconto, sem complicação</small></div></div>
+    <button id="installBtn" class="install hidden">Instalar</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">CALCULADORA DE CUPONS</p>
+      <h1>Faça seu desconto<br><span>render mais.</span></h1>
+      <p class="sub">Descubra quanto gastar para aproveitar o cupom ao máximo.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Ferramentas">
+      <button class="tab active" data-tab="calculator">Calculadora</button>
+      <button class="tab" data-tab="compare">Comparar</button>
+      <button class="tab" data-tab="history">Histórico</button>
+    </nav>
+
+    <section id="calculator" class="panel">
+      <div class="segmented">
+        <button class="mode active" data-mode="percent">Percentual</button>
+        <button class="mode" data-mode="fixed">Valor fixo</button>
+      </div>
+      <div class="fields">
+        <label id="discountLabel">Desconto (%)<input id="discount" type="number" min="0" step="0.01" inputmode="decimal" value="25" placeholder="Ex.: 25"></label>
+        <label>Desconto máximo (R$)<input id="cap" type="number" min="0" step="0.01" inputmode="decimal" value="70" placeholder="Ex.: 70"></label>
+        <label>Compra mínima (R$)<input id="minimum" type="number" min="0" step="0.01" inputmode="decimal" value="219" placeholder="Ex.: 219"></label>
+        <label class="optional">Preço do produto (R$)<input id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Opcional: simule um produto"></label>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="result-label">Gasto ideal para atingir o desconto máximo</div>
+        <div class="big" id="ideal">R$ 280,00</div>
+        <div class="result-grid">
+          <div><small>Desconto</small><strong id="saving">R$ 70,00</strong></div>
+          <div><small>Total após desconto</small><strong id="total">R$ 210,00</strong></div>
+        </div>
+        <p class="hint" id="resultHint">Considerando as condições informadas.</p>
+      </div>
+      <div class="actions">
+        <button id="saveBtn" class="primary">Salvar no histórico</button>
+        <button id="resetBtn" class="secondary">Limpar preço</button>
+      </div>
+      <p class="note">O cálculo considera que o desconto percentual incide sobre o valor total elegível da compra e respeita o limite máximo informado.</p>
+    </section>
+
+    <section id="compare" class="panel hidden">
+      <h2>Qual cupom compensa mais?</h2>
+      <p class="sub small">Informe o valor da compra e as condições de dois cupons.</p>
+      <label>Valor da compra (R$)<input id="comparePrice" type="number" min="0" step="0.01" value="300" inputmode="decimal"></label>
+      <div class="compare-cards">
+        <div class="coupon"><h3>Cupom A</h3><label>Desconto (%)<input id="aPercent" type="number" min="0" max="100" value="15"></label><label>Limite (R$)<input id="aCap" type="number" min="0" value="40"></label><label>Compra mínima (R$)<input id="aMin" type="number" min="0" value="0"></label><label>Desconto fixo (R$)<input id="aFixed" type="number" min="0" value="0"></label></div>
+        <div class="coupon"><h3>Cupom B</h3><label>Desconto (%)<input id="bPercent" type="number" min="0" max="100" value="25"></label><label>Limite (R$)<input id="bCap" type="number" min="0" value="70"></label><label>Compra mínima (R$)<input id="bMin" type="number" min="0" value="219"></label><label>Desconto fixo (R$)<input id="bFixed" type="number" min="0" value="0"></label></div>
+      </div>
+      <div class="result compact" aria-live="polite"><div class="result-label">Melhor opção</div><div class="big" id="winner">Cupom B</div><div class="result-grid"><div><small>Desconto A</small><strong id="aSaving">R$ 40,00</strong></div><div><small>Desconto B</small><strong id="bSaving">R$ 70,00</strong></div></div><p class="hint" id="compareHint">Cupom B economiza mais.</p></div>
+    </section>
+
+    <section id="history" class="panel hidden">
+      <div class="history-head"><div><h2>Seus cupons</h2><p class="sub small">Cálculos salvos neste aparelho.</p></div><button id="clearHistory" class="text-btn">Apagar tudo</button></div>
+      <div id="historyList" class="history-list"><p class="empty">Você ainda não salvou nenhum cupom.</p></div>
+    </section>
+  </main>
+  <footer>Feito para comprar melhor. <span>Os dados ficam no seu aparelho.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
