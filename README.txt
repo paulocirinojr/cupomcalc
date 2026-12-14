@@ -28,10 +28,11 @@ NO IPHONE:
 
 OBSERVAÇÕES:
 - O histórico fica salvo localmente no aparelho/navegador, não sincroniza entre dispositivos.
-- Para atualizar o app após alterações, aumente o número do cache em sw.js (const CACHE='cupomcalc-v2' -> 'cupomcalc-v3' etc.) antes de publicar. Nesta versão o nome do cache é cupomcalc-v2.
+- Para atualizar o app após alterações, aumente o número do cache em sw.js (const CACHE='cupomcalc-v3' -> 'cupomcalc-v4' etc.) antes de publicar. Nesta versão o nome do cache é cupomcalc-v3.
 - O Google Fonts é opcional; sem internet o sistema usa fontes locais.
 
 HISTÓRICO DE VERSÕES:
+- v3: ícone para a tela de início do iPhone/iPad (apple-touch-icon.png, 180x180).
 - v2: cupom percentual e fixo mostram economia, total e desconto efetivo; compra mínima valida nos dois modos;
   cupom fixo não tem mais campo de desconto máximo; histórico guarda tipo, valor do cupom, compra, economia, total
   e percentual efetivo (registros antigos continuam funcionando); cache do Service Worker atualizado para cupomcalc-v2.
